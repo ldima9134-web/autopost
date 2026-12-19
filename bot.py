@@ -20,6 +20,7 @@
 from __future__ import annotations
 
 import html
+import io
 import json
 import os
 import re
@@ -33,6 +34,11 @@ from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
 from zoneinfo import ZoneInfo
+
+try:
+    import card
+except Exception:  # без card.py бот просто постить без картинок
+    card = None
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CONFIG_PATH = os.path.join(HERE, "config.json")
@@ -95,6 +101,33 @@ class Telegram:
         if buttons:
             params["reply_markup"] = {"inline_keyboard": buttons}
         return self.call("sendMessage", **params)
+
+    def send_photo(self, chat_id, photo, caption: str, buttons=None) -> dict:
+        """photo: байти PNG (нове фото) або рядок file_id (вже завантажене)."""
+        fields = {"chat_id": str(chat_id), "caption": caption, "parse_mode": "HTML"}
+        if buttons:
+            fields["reply_markup"] = json.dumps({"inline_keyboard": buttons})
+        if isinstance(photo, str):
+            fields["photo"] = photo
+            return self.call("sendPhoto", **fields)
+        boundary = "----autopost" + str(int(time.time() * 1000))
+        body = io.BytesIO()
+        for k, v in fields.items():
+            body.write(f"--{boundary}\r\nContent-Disposition: form-data; name=\"{k}\"\r\n\r\n".encode())
+            body.write(v.encode("utf-8") + b"\r\n")
+        body.write(f"--{boundary}\r\nContent-Disposition: form-data; name=\"photo\"; filename=\"card.png\"\r\n"
+                   "Content-Type: image/png\r\n\r\n".encode())
+        body.write(photo + b"\r\n" + f"--{boundary}--\r\n".encode())
+        req = urllib.request.Request(self.base + "sendPhoto", data=body.getvalue(), method="POST",
+                                     headers={"Content-Type": f"multipart/form-data; boundary={boundary}"})
+        try:
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                res = json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as e:
+            res = {"ok": False, "description": e.read().decode("utf-8", errors="replace")[:300]}
+        if not res.get("ok"):
+            log(f"Telegram sendPhoto помилка: {res.get('description')}")
+        return res
 
 
 # ---------------------------------------------------------------- розбір джерел
@@ -324,6 +357,7 @@ PROMPT = """Ти редактор Telegram-каналу «{channel}». Напи�
 Правила:
 - Тільки факти з матеріалу. Нічого не вигадуй: зарплату, дедлайни, суми, умови пиши лише якщо вони є в тексті.
 - Своїми словами, не копіюй речення дослівно.
+- Перший рядок: короткий заголовок до 90 символів (він піде на картинку).
 - До {max_chars} символів, 2–4 короткі абзаци, можна 1–2 емодзі.
 - Без хештегів, без посилань і без закликів підписатися (посилання на джерело бот додасть сам).
 - Якщо матеріал нецікавий для аудиторії каналу або це реклама, відповідай одним словом: SKIP
@@ -365,6 +399,20 @@ def simple_text(item: dict) -> str:
 def build_post(text: str, item: dict, src: dict) -> str:
     credit = src.get("credit", src["name"])
     return f"{html.escape(text)}\n\n<a href=\"{html.escape(item['link'], quote=True)}\">Джерело: {html.escape(credit)}</a>"
+
+
+CAPTION_LIMIT = 900  # підпис до фото в Telegram: до 1024 символів
+
+
+def make_image(text: str, channel: dict):
+    if card is None or not channel.get("images", True):
+        return None
+    try:
+        return card.render_card(text, channel["name"], channel["id"],
+                                channel.get("card_color", "#1F4E79"), channel.get("card_accent", "#FFD43B"))
+    except Exception as e:
+        log(f"Не вдалося намалювати картинку: {e}")
+        return None
 
 
 # ---------------------------------------------------------------- стан
@@ -425,7 +473,10 @@ def process_buttons(tg: Telegram, state: dict, admin_id: int, channels: dict) ->
             tg.call("answerCallbackQuery", callback_query_id=cq["id"], text="Чернетка вже неактуальна")
             continue
         if action == "pub":
-            r = tg.send(draft["channel"], draft["text"])
+            if draft.get("photo"):
+                r = tg.send_photo(draft["channel"], draft["photo"], draft["text"])
+            else:
+                r = tg.send(draft["channel"], draft["text"])
             note = "✅ Опубліковано" if r.get("ok") else "⚠️ Не вдалося опублікувати"
         else:
             note = "❌ Пропущено"
@@ -517,6 +568,7 @@ def run(env=os.environ, now_utc: datetime | None = None, fetch=fetch_source, fet
             chat = (upd.get("message") or {}).get("chat")
             if chat:
                 log(f"chat_id={chat['id']} (@{chat.get('username', '')})")
+        save_json(STATE_PATH, state)
         return 0
     admin_id = int(admin_raw)
 
@@ -541,17 +593,25 @@ def run(env=os.environ, now_utc: datetime | None = None, fetch=fetch_source, fet
             if text == "SKIP":
                 continue
             post = build_post(text, item, src)
+            image = make_image(text, ch) if len(post) <= CAPTION_LIMIT else None
             if approval:
                 draft_id = f"{int(now.timestamp())}{len(state['drafts'])}"
                 header = f"📝 Чернетка для {html.escape(ch['name'])} ({html.escape(ch['id'])}):\n\n"
                 buttons = [[{"text": "✅ Опублікувати", "callback_data": f"pub:{draft_id}"},
                             {"text": "❌ Пропустити", "callback_data": f"skip:{draft_id}"}]]
-                r = tg.send(admin_id, header + post, buttons)
+                photo_id = None
+                r = tg.send_photo(admin_id, image, header + post, buttons) if image else {"ok": False}
                 if r.get("ok"):
-                    state["drafts"][draft_id] = {"channel": ch["id"], "text": post,
+                    photo_id = r["result"]["photo"][-1]["file_id"]
+                else:
+                    r = tg.send(admin_id, header + post, buttons)
+                if r.get("ok"):
+                    state["drafts"][draft_id] = {"channel": ch["id"], "text": post, "photo": photo_id,
                                                  "created": now.isoformat()}
             else:
-                tg.send(ch["id"], post)
+                r = tg.send_photo(ch["id"], image, post) if image else {"ok": False}
+                if not r.get("ok"):
+                    tg.send(ch["id"], post)
             state["last_slot"][ch["id"]] = slot
             break
         else:
