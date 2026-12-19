@@ -1,0 +1,36 @@
+{
+ "update_offset": 574416010,
+ "seen": {
+  "@viddalena_robota_ukraine": [
+   "https://jobs.dou.ua/companies/mathema/vacancies/383329/?1797703543"
+  ],
+  "@biznes_i_FOP": [
+   "https://diia.gov.ua/news/7-posluh-derzhsluzhby-zainiatosti-v-dii-idut-na-pauzu",
+   "https://diia.gov.ua/news/pidtverdzhuite-osobu-z-diieiu-pry-reiestratsii-kurierom-bolt-food",
+   "https://diia.gov.ua/news/obyraite-vosmoho-finalista-natsvidboru-na-ievrobachennia-2027-u-dii",
+   "https://diia.gov.ua/news/podbaite-pro-sebe-i-maliuka-try-posluhy-dlia-mam-u-dii",
+   "https://diia.gov.ua/news/ukrhazbank-onovliuie-taryfy-pry-kupivli-oblihatsii-u-dii",
+   "https://diia.gov.ua/news/dopomoha-na-enerhostiikist-dlia-biznesu-podaite-zaiavu-v-dii-do-20-hrudnia"
+  ]
+ },
+ "drafts": {
+  "17977085020": {
+   "channel": "@viddalena_robota_ukraine",
+   "text": "Product Marketing Manager у Mathema\n\nОнлайн-школа математики шукає спеціаліста для роботи у віддаленому або гібридному форматі.\n\nОсновними завданнями будуть розвиток воронок залучення на ринках України та Польщі, аналіз поведінки користувачів, проведення A/B-тестів та оптимізація конверсій. \n\nВимоги: досвід роботи з B2C-воронками, вільне володіння українською та англійською мовами (від B2), навички роботи з аналітичними інструментами (PostHog, Amplitude, GA4 тощо) та підтверджений досвід реалізації успішних експериментів. 📈\n\n<a href=\"https://jobs.dou.ua/companies/mathema/vacancies/383329/?utm_source=jobsrss\">Джерело: DOU.ua</a>",
+   "created": "2026-12-19T19:28:22.686892+00:00"
+  },
+  "17977085021": {
+   "channel": "@biznes_i_FOP",
+   "text": "Бізнес може отримати фінансову допомогу на енергостійкість. Програма актуальна для ФОП, ПП та ТОВ, зареєстрованих до 1 квітня 2026 року, у яких працює до 10 осіб. Отримані кошти можна витратити на генератори, акумулятори, павербанки, інвертори, стабілізатори або монтаж обладнання.\n\nПеред поданням заяви в Дії перевірте два моменти: відсутність боргів зі сплати ЄСВ та участь вашого банку в цій програмі (варто уточнити можливість відкриття спеціального рахунку). ⚡️\n\nПодати заяву необхідно до 20 грудня. Не відкладайте оформлення, адже часу залишилося небагато. 🔋\n\n<a href=\"https://diia.gov.ua/news/dopomoha-na-enerhostiikist-dlia-biznesu-podaite-zaiavu-v-dii-do-20-hrudnia\">Джерело: Дія (diia.gov.ua)</a>",
+   "created": "2026-12-19T19:28:22.686892+00:00"
+  }
+ },
+ "last_slot": {
+  "@viddalena_robota_ukraine": "2026-12-19 18:00",
+  "@biznes_i_FOP": "2026-12-19 17:00"
+ },
+ "rr": {
+  "@viddalena_robota_ukraine": 1,
+  "@biznes_i_FOP": 0
+ }
+}
