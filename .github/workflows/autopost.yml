@@ -1,0 +1,35 @@
+name: autopost
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"   # кожні 15 хвилин (GitHub може запускати із запізненням)
+  workflow_dispatch: {}       # кнопка «Run workflow» для ручного запуску
+
+permissions:
+  contents: write            # щоб зберегти state.json назад у репозиторій
+
+concurrency:
+  group: autopost
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run bot
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          ADMIN_CHAT_ID: ${{ secrets.ADMIN_CHAT_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python bot.py
+      - name: Save state
+        run: |
+          git config user.name "autopost-bot"
+          git config user.email "autopost-bot@users.noreply.github.com"
+          git add state.json
+          git diff --cached --quiet || (git commit -m "state update" && git push)
