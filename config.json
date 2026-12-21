@@ -1,5 +1,5 @@
 {
-  "approval_mode": true,
+  "approval_mode": false,
   "gemini_model": "gemini-3.1-flash-lite",
   "channels": [
     {
