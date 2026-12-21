@@ -77,6 +77,8 @@ def http_post_json(url: str, payload: dict, headers: dict | None = None, timeout
             return json.loads(body)
         except ValueError:
             return {"ok": False, "description": f"HTTP {e.code}: {body[:300]}"}
+    except (urllib.error.URLError, TimeoutError, OSError, ValueError) as e:
+        return {"ok": False, "description": f"мережа: {e}"}
 
 
 # ---------------------------------------------------------------- Telegram
@@ -125,6 +127,8 @@ class Telegram:
                 res = json.loads(resp.read().decode("utf-8"))
         except urllib.error.HTTPError as e:
             res = {"ok": False, "description": e.read().decode("utf-8", errors="replace")[:300]}
+        except (urllib.error.URLError, TimeoutError, OSError, ValueError) as e:
+            res = {"ok": False, "description": f"мережа: {e}"}
         if not res.get("ok"):
             log(f"Telegram sendPhoto помилка: {res.get('description')}")
         return res
@@ -487,6 +491,30 @@ def process_buttons(tg: Telegram, state: dict, admin_id: int, channels: dict) ->
         log(f"Чернетка {draft_id}: {note}")
 
 
+PENDING_MAX_AGE_HOURS = 36
+PENDING_MAX_PER_CHANNEL = 2
+
+
+def publish_pending(tg: Telegram, state: dict, now: datetime) -> None:
+    """Без режиму одобрення: публікуємо свіжі чернетки, що чекали на кнопку
+    (не більше двох найновіших на канал), а старі просто видаляємо."""
+    kept = {}
+    for did, d in sorted(state["drafts"].items(), key=lambda kv: kv[1]["created"], reverse=True):
+        too_old = now - datetime.fromisoformat(d["created"]) > timedelta(hours=PENDING_MAX_AGE_HOURS)
+        if too_old or kept.get(d["channel"], 0) >= PENDING_MAX_PER_CHANNEL:
+            state["drafts"].pop(did)
+            log(f"Стара чернетка {did} видалена без публікації")
+        else:
+            kept[d["channel"]] = kept.get(d["channel"], 0) + 1
+    for did, d in sorted(state["drafts"].items(), key=lambda kv: kv[1]["created"]):
+        r = tg.send_photo(d["channel"], d["photo"], d["text"]) if d.get("photo") else {"ok": False}
+        if not r.get("ok"):
+            r = tg.send(d["channel"], d["text"])
+        if r.get("ok"):
+            state["drafts"].pop(did)
+            log(f"Чернетка {did} опублікована в {d['channel']}")
+
+
 def expire_drafts(state: dict, now: datetime) -> None:
     for did, d in list(state["drafts"].items()):
         if now - datetime.fromisoformat(d["created"]) > timedelta(hours=DRAFT_TTL_HOURS):
@@ -572,53 +600,65 @@ def run(env=os.environ, now_utc: datetime | None = None, fetch=fetch_source, fet
         return 0
     admin_id = int(admin_raw)
 
-    process_buttons(tg, state, admin_id, channels)
-    expire_drafts(state, now)
+    if approval:
+        process_buttons(tg, state, admin_id, channels)
+        expire_drafts(state, now)
+    else:
+        publish_pending(tg, state, now)
 
     for ch in config["channels"]:
-        slot = due_slot(ch, state, now_kyiv)
-        if not slot:
-            continue
-        log(f"[{ch['id']}] час поста: {slot}")
-        for _attempt in range(5):
-            item, src = pick_item(ch, state, now, fetch=fetch)
-            if not item:
-                log(f"[{ch['id']}] нових матеріалів немає, спробую в наступний слот")
-                break
-            text = (rewrite or make_text)(item, ch, src, api_key, model, fetch_page)
-            if text is None:
-                log(f"[{ch['id']}] не вдалося написати текст, спробую пізніше")
-                state["seen"][ch["id"]].remove(item["id"])
-                break
-            if text == "SKIP":
-                continue
-            post = build_post(text, item, src)
-            image = make_image(text, ch) if len(post) <= CAPTION_LIMIT else None
-            if approval:
-                draft_id = f"{int(now.timestamp())}{len(state['drafts'])}"
-                header = f"📝 Чернетка для {html.escape(ch['name'])} ({html.escape(ch['id'])}):\n\n"
-                buttons = [[{"text": "✅ Опублікувати", "callback_data": f"pub:{draft_id}"},
-                            {"text": "❌ Пропустити", "callback_data": f"skip:{draft_id}"}]]
-                photo_id = None
-                r = tg.send_photo(admin_id, image, header + post, buttons) if image else {"ok": False}
-                if r.get("ok"):
-                    photo_id = r["result"]["photo"][-1]["file_id"]
-                else:
-                    r = tg.send(admin_id, header + post, buttons)
-                if r.get("ok"):
-                    state["drafts"][draft_id] = {"channel": ch["id"], "text": post, "photo": photo_id,
-                                                 "created": now.isoformat()}
-            else:
-                r = tg.send_photo(ch["id"], image, post) if image else {"ok": False}
-                if not r.get("ok"):
-                    tg.send(ch["id"], post)
-            state["last_slot"][ch["id"]] = slot
-            break
-        else:
-            state["last_slot"][ch["id"]] = slot
+        try:
+            post_for_channel(ch, state, now, now_kyiv, approval, admin_id, api_key, model,
+                             tg, fetch, fetch_page, rewrite)
+        except Exception as e:  # помилка в одному каналі не повинна зупиняти інші й губити стан
+            log(f"[{ch['id']}] помилка: {e!r}")
 
     save_json(STATE_PATH, state)
     return 0
+
+
+def post_for_channel(ch, state, now, now_kyiv, approval, admin_id, api_key, model,
+                     tg, fetch, fetch_page, rewrite):
+    slot = due_slot(ch, state, now_kyiv)
+    if not slot:
+        return
+    log(f"[{ch['id']}] час поста: {slot}")
+    for _attempt in range(5):
+        item, src = pick_item(ch, state, now, fetch=fetch)
+        if not item:
+            log(f"[{ch['id']}] нових матеріалів немає, спробую в наступний слот")
+            break
+        text = (rewrite or make_text)(item, ch, src, api_key, model, fetch_page)
+        if text is None:
+            log(f"[{ch['id']}] не вдалося написати текст, спробую пізніше")
+            state["seen"][ch["id"]].remove(item["id"])
+            break
+        if text == "SKIP":
+            continue
+        post = build_post(text, item, src)
+        image = make_image(text, ch) if len(post) <= CAPTION_LIMIT else None
+        if approval:
+            draft_id = f"{int(now.timestamp())}{len(state['drafts'])}"
+            header = f"📝 Чернетка для {html.escape(ch['name'])} ({html.escape(ch['id'])}):\n\n"
+            buttons = [[{"text": "✅ Опублікувати", "callback_data": f"pub:{draft_id}"},
+                        {"text": "❌ Пропустити", "callback_data": f"skip:{draft_id}"}]]
+            photo_id = None
+            r = tg.send_photo(admin_id, image, header + post, buttons) if image else {"ok": False}
+            if r.get("ok"):
+                photo_id = r["result"]["photo"][-1]["file_id"]
+            else:
+                r = tg.send(admin_id, header + post, buttons)
+            if r.get("ok"):
+                state["drafts"][draft_id] = {"channel": ch["id"], "text": post, "photo": photo_id,
+                                             "created": now.isoformat()}
+        else:
+            r = tg.send_photo(ch["id"], image, post) if image else {"ok": False}
+            if not r.get("ok"):
+                tg.send(ch["id"], post)
+        state["last_slot"][ch["id"]] = slot
+        break
+    else:
+        state["last_slot"][ch["id"]] = slot
 
 
 if __name__ == "__main__":
