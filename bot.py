@@ -335,7 +335,10 @@ def fetch_source(src: dict) -> list[dict]:
 
 
 def matches(item: dict, src: dict) -> bool:
-    text = f"{item['title']} {item['summary']}".lower()
+    if src.get("keywords_in") == "title":
+        text = item["title"].lower()
+    else:
+        text = f"{item['title']} {item['summary']}".lower()
     inc = [k.lower() for k in src.get("include_keywords", [])]
     exc = [k.lower() for k in src.get("exclude_keywords", [])]
     if inc and not any(k in text for k in inc):
@@ -343,6 +346,30 @@ def matches(item: dict, src: dict) -> bool:
     if any(k in text for k in exc):
         return False
     return True
+
+
+def _words(text: str) -> set:
+    # грубе «скорочення до основи»: перші 4 літери слова, щоб «заяви» і «заяву» збігались
+    return {w[:4] for w in re.findall(r"\w{4,}", (text or "").lower()) if not w.isdigit()}
+
+
+def is_duplicate(item: dict, state: dict, channel_id: str, threshold: float = 0.6) -> bool:
+    """Та сама новість з іншого джерела: більшість слів заголовка збігається з недавнім постом."""
+    words = _words(item["title"] + " " + (item.get("summary") or "")[:200])
+    if len(words) < 4:
+        return False
+    for prev in state.setdefault("recent", {}).get(channel_id, []):
+        pw = set(prev)
+        if pw and len(words & pw) / min(len(words), len(pw)) >= threshold:
+            return True
+    return False
+
+
+def remember_post(item: dict, state: dict, channel_id: str) -> None:
+    words = sorted(_words(item["title"] + " " + (item.get("summary") or "")[:200]))
+    lst = state.setdefault("recent", {}).setdefault(channel_id, [])
+    lst.append(words)
+    del lst[:-40]
 
 
 def fresh_enough(item: dict, max_age_days: int, now: datetime) -> bool:
@@ -356,56 +383,174 @@ def fresh_enough(item: dict, max_age_days: int, now: datetime) -> bool:
 
 # ---------------------------------------------------------------- текст поста
 
-PROMPT = """Ти редактор Telegram-каналу «{channel}». Напиши короткий пост українською мовою на основі матеріалу нижче.
+TEMPLATES = {
+    "job": {
+        "what": "вакансія",
+        "fields": {
+            "headline": "посада, коротко (до 60 символів)",
+            "company": "компанія і чим займається, 2–5 слів",
+            "format": "формат роботи: віддалено / гібрид / офіс + місто, тільки з тексту",
+            "pay": "зарплата, тільки якщо вказана, інакше порожньо",
+            "hook": "1 жива фраза, чим цікава вакансія (без вигадок)",
+            "bullets": "список з 2–3 найважливіших вимог, кожна до 60 символів",
+        },
+        "button": "Відгукнутися на {source}",
+        "tag": "#вакансія",
+    },
+    "freelance": {
+        "what": "замовлення на фрілансі",
+        "fields": {
+            "headline": "що треба зробити, коротко (до 60 символів)",
+            "pay": "бюджет, тільки якщо вказаний, інакше порожньо",
+            "deadline": "строк, тільки якщо вказаний, інакше порожньо",
+            "hook": "1–2 речення: суть задачі простими словами",
+            "bullets": "список з 1–3 головних вимог або навичок, кожна до 60 символів",
+        },
+        "button": "Взяти замовлення на {source}",
+        "tag": "#фриланс",
+    },
+    "news": {
+        "what": "новина для ФОП і малого бізнесу",
+        "fields": {
+            "headline": "головне одним реченням (до 80 символів)",
+            "hook": "1–2 речення: що сталося і чому це важливо підприємцю",
+            "who": "кого стосується, коротко",
+            "deadline": "до якої дати діяти, тільки якщо дата є в тексті, інакше порожньо",
+            "bullets": "список з 1–3 конкретних кроків, що зробити",
+        },
+        "button": "Детальніше: {source}",
+        "tag": "#ФОП",
+    },
+}
+
+PROMPT = """Ти редактор Telegram-каналу «{channel}». З матеріалу нижче зроби пост українською ({what}).
 
 Правила:
-- Тільки факти з матеріалу. Нічого не вигадуй: зарплату, дедлайни, суми, умови пиши лише якщо вони є в тексті.
-- Своїми словами, не копіюй речення дослівно.
-- Перший рядок: короткий заголовок до 90 символів (він піде на картинку).
-- До {max_chars} символів, 2–4 короткі абзаци, можна 1–2 емодзі.
-- Без хештегів, без посилань і без закликів підписатися (посилання на джерело бот додасть сам).
-- Якщо матеріал нецікавий для аудиторії каналу або це реклама, відповідай одним словом: SKIP
+- Тільки факти з матеріалу. Нічого не вигадуй: зарплату, бюджет, дати, умови пиши лише якщо вони є в тексті.
+- Своїми словами, коротко і живо, як для зайнятої людини, яка гортає стрічку. Без канцеляризмів.
+- Без емодзі, без хештегів, без посилань (бот додасть сам).
+- Якщо матеріал не підходить каналу (не та тема, реклама, або вакансія не віддалена для каналу про віддалену роботу), поверни {{"skip": true}}.
 {hint}
+Поверни тільки JSON з полями:
+{fields}
+  "skip": false
+
 Матеріал:
 Заголовок: {title}
 Текст: {body}
 """
 
 
-def rewrite_with_gemini(item: dict, channel: dict, src: dict, api_key: str, model: str) -> str | None:
+def _template(src: dict) -> dict:
+    return TEMPLATES.get(src.get("template", "news"), TEMPLATES["news"])
+
+
+def _parse_json(text: str):
+    text = text.strip()
+    text = re.sub(r"^```(?:json)?|```$", "", text, flags=re.M).strip()
+    try:
+        data = json.loads(text)
+    except ValueError:
+        m = re.search(r"\{.*\}", text, re.S)
+        if not m:
+            return None
+        try:
+            data = json.loads(m.group(0))
+        except ValueError:
+            return None
+    return data if isinstance(data, dict) else None
+
+
+def rewrite_with_gemini(item: dict, channel: dict, src: dict, api_key: str, model: str):
+    """Повертає dict з полями поста, "SKIP" або None (якщо Gemini недоступний)."""
+    tpl = _template(src)
+    fields = "\n".join(f'  "{k}": "{v}",' if k != "bullets" else f'  "{k}": ["{v}"],'
+                       for k, v in tpl["fields"].items())
     prompt = PROMPT.format(
-        channel=channel["name"],
-        max_chars=channel.get("max_chars", 700),
+        channel=channel["name"], what=tpl["what"], fields=fields,
         hint=("Підказка: " + src["prompt_hint"] + "\n") if src.get("prompt_hint") else "",
         title=item["title"],
         body=(item.get("body") or item.get("summary") or "")[:4000],
     )
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-    payload = {"contents": [{"parts": [{"text": prompt}]}]}
+    payload = {"contents": [{"parts": [{"text": prompt}]}],
+               "generationConfig": {"responseMimeType": "application/json"}}
     for attempt in range(3):
         res = http_post_json(url, payload, headers={"x-goog-api-key": api_key})
         try:
-            text = res["candidates"][0]["content"]["parts"][0]["text"].strip()
-            return text
+            text = res["candidates"][0]["content"]["parts"][0]["text"]
         except (KeyError, IndexError, TypeError):
             log(f"Gemini не відповів (спроба {attempt + 1}): {str(res)[:300]}")
             time.sleep(5 * (attempt + 1))
+            continue
+        data = _parse_json(text)
+        if data is None:
+            log(f"Gemini повернув не JSON: {text[:200]}")
+            continue
+        if data.get("skip"):
+            return "SKIP"
+        if not str(data.get("headline", "")).strip():
+            continue
+        return data
     return None
 
 
-def simple_text(item: dict) -> str:
+def simple_fields(item: dict) -> dict:
     body = item.get("summary") or item.get("body") or ""
-    if len(body) > 350:
-        body = body[:350].rsplit(" ", 1)[0] + "…"
-    return f"{item['title']}\n\n{body}".strip()
+    if len(body) > 300:
+        body = body[:300].rsplit(" ", 1)[0] + "…"
+    return {"headline": item["title"], "hook": body}
 
 
-def build_post(text: str, item: dict, src: dict) -> str:
-    credit = src.get("credit", src["name"])
-    return f"{html.escape(text)}\n\n<a href=\"{html.escape(item['link'], quote=True)}\">Джерело: {html.escape(credit)}</a>"
+def _clean(v) -> str:
+    return re.sub(r"\s+", " ", str(v or "")).strip()
+
+
+def build_post(data, item: dict, src: dict, channel: dict | None = None) -> str:
+    """Збирає пост з полів. data може бути dict від Gemini або простим рядком."""
+    if isinstance(data, str):
+        first, _, rest = data.strip().partition("\n")
+        data = {"headline": first, "hook": rest.strip()}
+    e = html.escape
+    tpl = _template(src)
+    lines = [f"<b>{e(_clean(data.get('headline')))}</b>"]
+    facts = []
+    for key, icon in (("company", "🏢"), ("format", "📍"), ("pay", "💰"), ("who", "👥"), ("deadline", "📅")):
+        val = _clean(data.get(key))
+        if val and val.lower() not in ("немає", "не вказано", "-", "—"):
+            facts.append(f"{icon} {e(val)}")
+    if facts:
+        lines.append("\n".join(facts))
+    hook = _clean(data.get("hook"))
+    if hook:
+        lines.append(e(hook))
+    bullets = [b for b in (_clean(x) for x in (data.get("bullets") or []) if x) if b][:3]
+    if bullets:
+        lines.append("\n".join(f"✔️ {e(b)}" for b in bullets))
+    source = src.get("credit", src["name"])
+    link = e(item["link"], quote=True)
+    button = tpl["button"].format(source=src["name"])
+    lines.append(f"👉 <a href=\"{link}\">{e(button)}</a>")
+    footer = tpl["tag"]
+    if channel:
+        footer += f" · <a href=\"https://t.me/{e(channel['id'].lstrip('@'))}\">{e(channel['name'])}</a>"
+    lines.append(f"{footer}\n<i>Джерело: {e(source)}</i>")
+    return "\n\n".join(lines)
+
+
+def headline_of(data) -> str:
+    if isinstance(data, dict):
+        return _clean(data.get("headline"))
+    return str(data)
 
 
 CAPTION_LIMIT = 900  # підпис до фото в Telegram: до 1024 символів
+
+
+def url_button(item: dict, src: dict):
+    """Кнопка під постом, що веде на сторінку, де можна відгукнутися."""
+    text = "👉 " + _template(src)["button"].format(source=src["name"])
+    return [[{"text": text, "url": item["link"]}]]
 
 
 def make_image(text: str, channel: dict):
@@ -477,10 +622,11 @@ def process_buttons(tg: Telegram, state: dict, admin_id: int, channels: dict) ->
             tg.call("answerCallbackQuery", callback_query_id=cq["id"], text="Чернетка вже неактуальна")
             continue
         if action == "pub":
+            btn = draft.get("button")
             if draft.get("photo"):
-                r = tg.send_photo(draft["channel"], draft["photo"], draft["text"])
+                r = tg.send_photo(draft["channel"], draft["photo"], draft["text"], btn)
             else:
-                r = tg.send(draft["channel"], draft["text"])
+                r = tg.send(draft["channel"], draft["text"], btn)
             note = "✅ Опубліковано" if r.get("ok") else "⚠️ Не вдалося опублікувати"
         else:
             note = "❌ Пропущено"
@@ -507,9 +653,10 @@ def publish_pending(tg: Telegram, state: dict, now: datetime) -> None:
         else:
             kept[d["channel"]] = kept.get(d["channel"], 0) + 1
     for did, d in sorted(state["drafts"].items(), key=lambda kv: kv[1]["created"]):
-        r = tg.send_photo(d["channel"], d["photo"], d["text"]) if d.get("photo") else {"ok": False}
+        btn = d.get("button")
+        r = tg.send_photo(d["channel"], d["photo"], d["text"], btn) if d.get("photo") else {"ok": False}
         if not r.get("ok"):
-            r = tg.send(d["channel"], d["text"])
+            r = tg.send(d["channel"], d["text"], btn)
         if r.get("ok"):
             state["drafts"].pop(did)
             log(f"Чернетка {did} опублікована в {d['channel']}")
@@ -544,6 +691,9 @@ def pick_item(channel: dict, state: dict, now: datetime, fetch=fetch_source):
             seen_set.add(item["id"])
             if not matches(item, src) or not fresh_enough(item, channel.get("max_age_days", 3), now):
                 continue
+            if is_duplicate(item, state, channel["id"]):
+                log(f"[{channel['id']}] повтор новини, пропускаю: {item['title'][:60]}")
+                continue
             state["rr"][channel["id"]] = (idx + 1) % len(sources)
             del seen[:-MAX_SEEN]
             return item, src
@@ -558,16 +708,13 @@ def make_text(item, channel, src, api_key, model, fetch_page=http_get):
         except Exception as e:
             log(f"Не вдалося відкрити статтю {item['link']}: {e}")
     if api_key:
-        text = rewrite_with_gemini(item, channel, src, api_key, model)
-        if text is None:
-            return None
-        if text.strip().upper().startswith("SKIP"):
+        data = rewrite_with_gemini(item, channel, src, api_key, model)
+        if data == "SKIP":
             log(f"Gemini пропустив: {item['title']}")
-            return "SKIP"
-        return text
+        return data
     if src.get("lang", "uk") != "uk":
         return "SKIP"  # без перекладу англійські вакансії не публікуємо
-    return simple_text(item)
+    return simple_fields(item)
 
 
 def run(env=os.environ, now_utc: datetime | None = None, fetch=fetch_source, fetch_page=http_get,
@@ -635,8 +782,8 @@ def post_for_channel(ch, state, now, now_kyiv, approval, admin_id, api_key, mode
             break
         if text == "SKIP":
             continue
-        post = build_post(text, item, src)
-        image = make_image(text, ch) if len(post) <= CAPTION_LIMIT else None
+        post = build_post(text, item, src, ch)
+        image = make_image(headline_of(text), ch) if len(post) <= CAPTION_LIMIT else None
         if approval:
             draft_id = f"{int(now.timestamp())}{len(state['drafts'])}"
             header = f"📝 Чернетка для {html.escape(ch['name'])} ({html.escape(ch['id'])}):\n\n"
@@ -650,11 +797,14 @@ def post_for_channel(ch, state, now, now_kyiv, approval, admin_id, api_key, mode
                 r = tg.send(admin_id, header + post, buttons)
             if r.get("ok"):
                 state["drafts"][draft_id] = {"channel": ch["id"], "text": post, "photo": photo_id,
+                                             "button": url_button(item, src),
                                              "created": now.isoformat()}
         else:
-            r = tg.send_photo(ch["id"], image, post) if image else {"ok": False}
+            btn = url_button(item, src)
+            r = tg.send_photo(ch["id"], image, post, btn) if image else {"ok": False}
             if not r.get("ok"):
-                tg.send(ch["id"], post)
+                tg.send(ch["id"], post, btn)
+        remember_post(item, state, ch["id"])
         state["last_slot"][ch["id"]] = slot
         break
     else:
