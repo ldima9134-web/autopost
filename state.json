@@ -8,7 +8,8 @@
    "https://freelancehunt.com/project/integratsiya-chatgpt-bitrix24-cherez-api/1670284.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects",
    "https://jobs.dou.ua/companies/81-okrema-aeromobilna-slobozhanska-brigada-7-go-korpusu-shvidkogo-reaguvannya/vacancies/364616/?1797772065",
    "https://jobs.dou.ua/companies/81-okrema-aeromobilna-slobozhanska-brigada-7-go-korpusu-shvidkogo-reaguvannya/vacancies/364615/?1797772058",
-   "https://freelancehunt.com/project/stvoriti-sayt/1670389.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects"
+   "https://freelancehunt.com/project/stvoriti-sayt/1670389.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects",
+   "https://jobs.dou.ua/companies/nove8/vacancies/383429/?1797872965"
   ],
   "@biznes_i_FOP": [
    "https://diia.gov.ua/news/7-posluh-derzhsluzhby-zainiatosti-v-dii-idut-na-pauzu",
@@ -17,17 +18,62 @@
    "https://diia.gov.ua/news/podbaite-pro-sebe-i-maliuka-try-posluhy-dlia-mam-u-dii",
    "https://diia.gov.ua/news/ukrhazbank-onovliuie-taryfy-pry-kupivli-oblihatsii-u-dii",
    "https://diia.gov.ua/news/dopomoha-na-enerhostiikist-dlia-biznesu-podaite-zaiavu-v-dii-do-20-hrudnia",
-   "https://diia.gov.ua/news/tsyfrovi-dokumenty-v-dii-teper-dostupni-z-tekhnolohiieiu-starlink-direct-to-cell"
+   "https://diia.gov.ua/news/tsyfrovi-dokumenty-v-dii-teper-dostupni-z-tekhnolohiieiu-starlink-direct-to-cell",
+   "tg:mineconomdevUA/8992"
   ]
  },
  "drafts": {},
  "last_slot": {
-  "@viddalena_robota_ukraine": "2026-12-21 13:00",
-  "@biznes_i_FOP": "2026-12-19 17:00"
+  "@viddalena_robota_ukraine": "2026-12-21 18:00",
+  "@biznes_i_FOP": "2026-12-21 18:00"
  },
  "rr": {
-  "@viddalena_robota_ukraine": 0,
-  "@biznes_i_FOP": 2
+  "@viddalena_robota_ukraine": 1,
+  "@biznes_i_FOP": 0
  },
- "recent": {}
+ "recent": {
+  "@viddalena_robota_ukraine": [
+   [
+    "base",
+    "buil",
+    "comp",
+    "desc",
+    "desi",
+    "digi",
+    "incl",
+    "join",
+    "look",
+    "newe",
+    "nove",
+    "prod",
+    "seni",
+    "styl",
+    "subs",
+    "team",
+    "woof",
+    "варш",
+    "відд",
+    "поль"
+   ]
+  ],
+  "@biznes_i_FOP": [
+   [
+    "бізн",
+    "гром",
+    "груп",
+    "діял",
+    "експ",
+    "зако",
+    "міне",
+    "пред",
+    "резу",
+    "робо",
+    "спіл",
+    "сусп",
+    "удос",
+    "щодо",
+    "інст"
+   ]
+  ]
+ }
 }
