@@ -10,7 +10,10 @@
    "https://jobs.dou.ua/companies/81-okrema-aeromobilna-slobozhanska-brigada-7-go-korpusu-shvidkogo-reaguvannya/vacancies/364615/?1797772058",
    "https://freelancehunt.com/project/stvoriti-sayt/1670389.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects",
    "https://jobs.dou.ua/companies/nove8/vacancies/383429/?1797872965",
-   "https://freelancehunt.com/project/shukaemo-motivovanih-ta-montazheriv-dlya-roboti/1670521.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects"
+   "https://freelancehunt.com/project/shukaemo-motivovanih-ta-montazheriv-dlya-roboti/1670521.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects",
+   "https://jobs.dou.ua/companies/tov-gerts/vacancies/311870/?1797964664",
+   "https://jobs.dou.ua/companies/tov-gerts/vacancies/365535/?1797964591",
+   "https://jobs.dou.ua/companies/goodface/vacancies/383546/?1797963462"
   ],
   "@biznes_i_FOP": [
    "https://diia.gov.ua/news/7-posluh-derzhsluzhby-zainiatosti-v-dii-idut-na-pauzu",
@@ -21,17 +24,19 @@
    "https://diia.gov.ua/news/dopomoha-na-enerhostiikist-dlia-biznesu-podaite-zaiavu-v-dii-do-20-hrudnia",
    "https://diia.gov.ua/news/tsyfrovi-dokumenty-v-dii-teper-dostupni-z-tekhnolohiieiu-starlink-direct-to-cell",
    "tg:mineconomdevUA/8992",
-   "tg:tax_gov_ua/7281"
+   "tg:tax_gov_ua/7281",
+   "tg:mineconomdevUA/9003",
+   "tg:mineconomdevUA/9002"
   ]
  },
  "drafts": {},
  "last_slot": {
-  "@viddalena_robota_ukraine": "2026-12-22 13:00",
-  "@biznes_i_FOP": "2026-12-22 10:00"
+  "@viddalena_robota_ukraine": "2026-12-22 18:00",
+  "@biznes_i_FOP": "2026-12-22 18:00"
  },
  "rr": {
-  "@viddalena_robota_ukraine": 0,
-  "@biznes_i_FOP": 2
+  "@viddalena_robota_ukraine": 1,
+  "@biznes_i_FOP": 0
  },
  "recent": {
   "@viddalena_robota_ukraine": [
@@ -76,6 +81,32 @@
     "сейч",
     "удал",
     "форм"
+   ],
+   [
+    "agen",
+    "desi",
+    "good",
+    "grap",
+    "midd",
+    "moti",
+    "proj",
+    "seni",
+    "stro",
+    "бути",
+    "біль",
+    "відд",
+    "диза",
+    "кращ",
+    "кіль",
+    "може",
+    "нави",
+    "напр",
+    "одно",
+    "поєд",
+    "проє",
+    "рівн",
+    "силь",
+    "шука"
    ]
   ],
   "@biznes_i_FOP": [
@@ -113,6 +144,24 @@
     "цифр",
     "чере",
     "язує"
+   ],
+   [
+    "core",
+    "бізн",
+    "відк",
+    "гран",
+    "екон",
+    "заяв",
+    "конк",
+    "межа",
+    "перш",
+    "прий",
+    "прог",
+    "підт",
+    "розв",
+    "розп",
+    "сьог",
+    "інст"
    ]
   ]
  }
