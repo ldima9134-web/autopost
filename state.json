@@ -13,7 +13,8 @@
    "https://freelancehunt.com/project/shukaemo-motivovanih-ta-montazheriv-dlya-roboti/1670521.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects",
    "https://jobs.dou.ua/companies/tov-gerts/vacancies/311870/?1797964664",
    "https://jobs.dou.ua/companies/tov-gerts/vacancies/365535/?1797964591",
-   "https://jobs.dou.ua/companies/goodface/vacancies/383546/?1797963462"
+   "https://jobs.dou.ua/companies/goodface/vacancies/383546/?1797963462",
+   "https://freelancehunt.com/project/treba-znayti-vsi-pomilki-na-sayti/1670652.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects"
   ],
   "@biznes_i_FOP": [
    "https://diia.gov.ua/news/7-posluh-derzhsluzhby-zainiatosti-v-dii-idut-na-pauzu",
@@ -26,17 +27,18 @@
    "tg:mineconomdevUA/8992",
    "tg:tax_gov_ua/7281",
    "tg:mineconomdevUA/9003",
-   "tg:mineconomdevUA/9002"
+   "tg:mineconomdevUA/9002",
+   "tg:tax_gov_ua/7285"
   ]
  },
  "drafts": {},
  "last_slot": {
-  "@viddalena_robota_ukraine": "2026-12-22 18:00",
-  "@biznes_i_FOP": "2026-12-22 18:00"
+  "@viddalena_robota_ukraine": "2026-12-23 09:00",
+  "@biznes_i_FOP": "2026-12-23 10:00"
  },
  "rr": {
-  "@viddalena_robota_ukraine": 1,
-  "@biznes_i_FOP": 0
+  "@viddalena_robota_ukraine": 0,
+  "@biznes_i_FOP": 2
  },
  "recent": {
   "@viddalena_robota_ukraine": [
@@ -107,6 +109,26 @@
     "рівн",
     "силь",
     "шука"
+   ],
+   [
+    "700u",
+    "http",
+    "shko",
+    "ауди",
+    "возм",
+    "всех",
+    "выяв",
+    "зада",
+    "испр",
+    "комп",
+    "найт",
+    "нужн",
+    "ошиб",
+    "поис",
+    "пров",
+    "сайт",
+    "техн",
+    "функ"
    ]
   ],
   "@biznes_i_FOP": [
@@ -162,6 +184,26 @@
     "розп",
     "сьог",
     "інст"
+   ],
+   [
+    "важл",
+    "виду",
+    "визн",
+    "відп",
+    "госп",
+    "діял",
+    "коли",
+    "ліце",
+    "особ",
+    "отри",
+    "офор",
+    "плат",
+    "потр",
+    "прав",
+    "пров",
+    "ситу",
+    "суму",
+    "уваг"
    ]
   ]
  }
