@@ -14,7 +14,8 @@
    "https://jobs.dou.ua/companies/tov-gerts/vacancies/311870/?1797964664",
    "https://jobs.dou.ua/companies/tov-gerts/vacancies/365535/?1797964591",
    "https://jobs.dou.ua/companies/goodface/vacancies/383546/?1797963462",
-   "https://freelancehunt.com/project/treba-znayti-vsi-pomilki-na-sayti/1670652.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects"
+   "https://freelancehunt.com/project/treba-znayti-vsi-pomilki-na-sayti/1670652.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects",
+   "https://jobs.dou.ua/companies/plash-media-buying-agency/vacancies/383648/?1798046888"
   ],
   "@biznes_i_FOP": [
    "https://diia.gov.ua/news/7-posluh-derzhsluzhby-zainiatosti-v-dii-idut-na-pauzu",
@@ -28,17 +29,18 @@
    "tg:tax_gov_ua/7281",
    "tg:mineconomdevUA/9003",
    "tg:mineconomdevUA/9002",
-   "tg:tax_gov_ua/7285"
+   "tg:tax_gov_ua/7285",
+   "tg:mineconomdevUA/9008"
   ]
  },
  "drafts": {},
  "last_slot": {
-  "@viddalena_robota_ukraine": "2026-12-23 09:00",
-  "@biznes_i_FOP": "2026-12-23 10:00"
+  "@viddalena_robota_ukraine": "2026-12-23 18:00",
+  "@biznes_i_FOP": "2026-12-23 18:00"
  },
  "rr": {
-  "@viddalena_robota_ukraine": 0,
-  "@biznes_i_FOP": 2
+  "@viddalena_robota_ukraine": 1,
+  "@biznes_i_FOP": 0
  },
  "recent": {
   "@viddalena_robota_ukraine": [
@@ -129,6 +131,34 @@
     "сайт",
     "техн",
     "функ"
+   ],
+   [
+    "agen",
+    "arbi",
+    "buyi",
+    "deve",
+    "fron",
+    "hand",
+    "medi",
+    "plas",
+    "бізн",
+    "виро",
+    "влас",
+    "відд",
+    "експ",
+    "кома",
+    "комп",
+    "кіль",
+    "ленд",
+    "прац",
+    "резу",
+    "розр",
+    "рокі",
+    "силь",
+    "стаб",
+    "стар",
+    "шука",
+    "інфр"
    ]
   ],
   "@biznes_i_FOP": [
@@ -204,6 +234,26 @@
     "ситу",
     "суму",
     "уваг"
+   ],
+   [
+    "cop3",
+    "анта",
+    "змін",
+    "клім",
+    "конф",
+    "ліде",
+    "масш",
+    "міжн",
+    "поді",
+    "пона",
+    "світ",
+    "стал",
+    "тися",
+    "укра",
+    "учас",
+    "цифр",
+    "цьог",
+    "єдна"
    ]
   ]
  }
