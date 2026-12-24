@@ -16,7 +16,9 @@
    "https://jobs.dou.ua/companies/goodface/vacancies/383546/?1797963462",
    "https://freelancehunt.com/project/treba-znayti-vsi-pomilki-na-sayti/1670652.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects",
    "https://jobs.dou.ua/companies/plash-media-buying-agency/vacancies/383648/?1798046888",
-   "https://freelancehunt.com/project/stvorennya-kontentu-dlya-sotsmerezh-posti-karuseli/1670787.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects"
+   "https://freelancehunt.com/project/stvorennya-kontentu-dlya-sotsmerezh-posti-karuseli/1670787.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects",
+   "https://jobs.dou.ua/companies/billline/vacancies/358174/?1798128966",
+   "https://jobs.dou.ua/companies/stellarstech/vacancies/383727/?1798128812"
   ],
   "@biznes_i_FOP": [
    "https://diia.gov.ua/news/7-posluh-derzhsluzhby-zainiatosti-v-dii-idut-na-pauzu",
@@ -33,17 +35,19 @@
    "tg:tax_gov_ua/7285",
    "tg:mineconomdevUA/9008",
    "https://diia.gov.ua/news/yakshcho-postrazhdaly-vid-obstrilu-iak-otrymaty-dopomohu-v-dii",
-   "tg:tax_gov_ua/7286"
+   "tg:tax_gov_ua/7286",
+   "tg:mineconomdevUA/9019",
+   "tg:mineconomdevUA/9011"
   ]
  },
  "drafts": {},
  "last_slot": {
-  "@viddalena_robota_ukraine": "2026-12-24 09:00",
-  "@biznes_i_FOP": "2026-12-24 10:00"
+  "@viddalena_robota_ukraine": "2026-12-24 18:00",
+  "@biznes_i_FOP": "2026-12-24 18:00"
  },
  "rr": {
-  "@viddalena_robota_ukraine": 0,
-  "@biznes_i_FOP": 2
+  "@viddalena_robota_ukraine": 1,
+  "@biznes_i_FOP": 0
  },
  "recent": {
   "@viddalena_robota_ukraine": [
@@ -188,6 +192,28 @@
     "спец",
     "унив",
     "янва"
+   ],
+   [
+    "abou",
+    "agen",
+    "deve",
+    "engi",
+    "exci",
+    "fast",
+    "focu",
+    "fron",
+    "grow",
+    "midd",
+    "requ",
+    "role",
+    "stel",
+    "stro",
+    "tale",
+    "team",
+    "test",
+    "welc",
+    "відд",
+    "корд"
    ]
   ],
   "@biznes_i_FOP": [
@@ -304,6 +330,25 @@
     "юрид",
     "якщо",
     "єдин"
+   ],
+   [
+    "вихі",
+    "держ",
+    "залу",
+    "зроб",
+    "зібр",
+    "кабі",
+    "кома",
+    "кому",
+    "мину",
+    "міні",
+    "полі",
+    "пред",
+    "прог",
+    "реал",
+    "трен",
+    "укра",
+    "інст"
    ]
   ]
  }
