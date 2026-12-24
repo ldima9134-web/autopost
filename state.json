@@ -15,7 +15,8 @@
    "https://jobs.dou.ua/companies/tov-gerts/vacancies/365535/?1797964591",
    "https://jobs.dou.ua/companies/goodface/vacancies/383546/?1797963462",
    "https://freelancehunt.com/project/treba-znayti-vsi-pomilki-na-sayti/1670652.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects",
-   "https://jobs.dou.ua/companies/plash-media-buying-agency/vacancies/383648/?1798046888"
+   "https://jobs.dou.ua/companies/plash-media-buying-agency/vacancies/383648/?1798046888",
+   "https://freelancehunt.com/project/stvorennya-kontentu-dlya-sotsmerezh-posti-karuseli/1670787.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects"
   ],
   "@biznes_i_FOP": [
    "https://diia.gov.ua/news/7-posluh-derzhsluzhby-zainiatosti-v-dii-idut-na-pauzu",
@@ -30,17 +31,19 @@
    "tg:mineconomdevUA/9003",
    "tg:mineconomdevUA/9002",
    "tg:tax_gov_ua/7285",
-   "tg:mineconomdevUA/9008"
+   "tg:mineconomdevUA/9008",
+   "https://diia.gov.ua/news/yakshcho-postrazhdaly-vid-obstrilu-iak-otrymaty-dopomohu-v-dii",
+   "tg:tax_gov_ua/7286"
   ]
  },
  "drafts": {},
  "last_slot": {
-  "@viddalena_robota_ukraine": "2026-12-23 18:00",
-  "@biznes_i_FOP": "2026-12-23 18:00"
+  "@viddalena_robota_ukraine": "2026-12-24 09:00",
+  "@biznes_i_FOP": "2026-12-24 10:00"
  },
  "rr": {
-  "@viddalena_robota_ukraine": 1,
-  "@biznes_i_FOP": 0
+  "@viddalena_robota_ukraine": 0,
+  "@biznes_i_FOP": 2
  },
  "recent": {
   "@viddalena_robota_ukraine": [
@@ -159,6 +162,32 @@
     "стар",
     "шука",
     "інфр"
+   ],
+   [
+    "face",
+    "inst",
+    "reel",
+    "виде",
+    "года",
+    "диза",
+    "инфо",
+    "ищем",
+    "кару",
+    "кома",
+    "конт",
+    "март",
+    "обще",
+    "перв",
+    "пери",
+    "пост",
+    "прое",
+    "рамк",
+    "регу",
+    "созд",
+    "соцс",
+    "спец",
+    "унив",
+    "янва"
    ]
   ],
   "@biznes_i_FOP": [
@@ -254,6 +283,27 @@
     "цифр",
     "цьог",
     "єдна"
+   ],
+   [
+    "адмі",
+    "анул",
+    "було",
+    "згод",
+    "конт",
+    "орга",
+    "оска",
+    "особ",
+    "плат",
+    "пода",
+    "резу",
+    "реєс",
+    "роби",
+    "ріше",
+    "скас",
+    "судо",
+    "юрид",
+    "якщо",
+    "єдин"
    ]
   ]
  }
