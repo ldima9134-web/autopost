@@ -19,7 +19,9 @@
    "https://freelancehunt.com/project/stvorennya-kontentu-dlya-sotsmerezh-posti-karuseli/1670787.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects",
    "https://jobs.dou.ua/companies/billline/vacancies/358174/?1798128966",
    "https://jobs.dou.ua/companies/stellarstech/vacancies/383727/?1798128812",
-   "https://freelancehunt.com/project/kompleksne-doopratsyuvannya-dvoh-wordpress-saytiv-ob-ednannya-tem/1670864.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects"
+   "https://freelancehunt.com/project/kompleksne-doopratsyuvannya-dvoh-wordpress-saytiv-ob-ednannya-tem/1670864.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects",
+   "https://jobs.dou.ua/companies/nda-miltech-company/vacancies/383738/?1798212631",
+   "https://jobs.dou.ua/companies/swarmer/vacancies/380820/?1798212478"
   ],
   "@biznes_i_FOP": [
    "https://diia.gov.ua/news/7-posluh-derzhsluzhby-zainiatosti-v-dii-idut-na-pauzu",
@@ -43,17 +45,19 @@
    "https://diia.gov.ua/news/diia-spovishchatyme-pro-zavershennia-avtotsyvilky",
    "tg:tax_gov_ua/7290",
    "tg:tax_gov_ua/7289",
-   "tg:tax_gov_ua/7288"
+   "tg:tax_gov_ua/7288",
+   "tg:mineconomdevUA/9022",
+   "tg:mineconomdevUA/9020"
   ]
  },
  "drafts": {},
  "last_slot": {
-  "@viddalena_robota_ukraine": "2026-12-25 09:00",
-  "@biznes_i_FOP": "2026-12-25 10:00"
+  "@viddalena_robota_ukraine": "2026-12-25 18:00",
+  "@biznes_i_FOP": "2026-12-25 18:00"
  },
  "rr": {
-  "@viddalena_robota_ukraine": 0,
-  "@biznes_i_FOP": 2
+  "@viddalena_robota_ukraine": 1,
+  "@biznes_i_FOP": 0
  },
  "recent": {
   "@viddalena_robota_ukraine": [
@@ -248,6 +252,38 @@
     "темы",
     "укра",
     "язык"
+   ],
+   [
+    "allo",
+    "auto",
+    "batt",
+    "been",
+    "coor",
+    "coun",
+    "deve",
+    "dron",
+    "exis",
+    "larg",
+    "lega",
+    "make",
+    "need",
+    "oper",
+    "pilo",
+    "seni",
+    "soft",
+    "swar",
+    "team",
+    "tech",
+    "test",
+    "that",
+    "them",
+    "toge",
+    "ukra",
+    "варш",
+    "відд",
+    "київ",
+    "льві",
+    "поль"
    ]
   ],
   "@biznes_i_FOP": [
@@ -403,6 +439,23 @@
     "ринк",
     "укра",
     "функ"
+   ],
+   [
+    "банк",
+    "відх",
+    "гран",
+    "залу",
+    "небе",
+    "пона",
+    "проє",
+    "реал",
+    "розп",
+    "світ",
+    "укра",
+    "упра",
+    "уряд",
+    "ухва",
+    "фіна"
    ]
   ]
  }
