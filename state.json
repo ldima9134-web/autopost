@@ -65,7 +65,8 @@
    "https://jobs.dou.ua/companies/5-ovmbr/vacancies/337974/?1798295131",
    "https://jobs.dou.ua/companies/5-ovmbr/vacancies/337973/?1798295109",
    "https://jobs.dou.ua/companies/5-ovmbr/vacancies/337972/?1798295094",
-   "https://jobs.dou.ua/companies/weltrade/vacancies/383740/?1798290783"
+   "https://jobs.dou.ua/companies/weltrade/vacancies/383740/?1798290783",
+   "https://freelancehunt.com/project/shukayu-grafichnogo-dizaynera-dlya-stvorennya-rollapa/1670996.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects"
   ],
   "@biznes_i_FOP": [
    "https://diia.gov.ua/news/7-posluh-derzhsluzhby-zainiatosti-v-dii-idut-na-pauzu",
@@ -93,17 +94,20 @@
    "tg:mineconomdevUA/9022",
    "tg:mineconomdevUA/9020",
    "tg:tax_gov_ua/7298",
-   "tg:mineconomdevUA/9024"
+   "tg:mineconomdevUA/9024",
+   "https://diia.gov.ua/news/oberit-svoho-favoryta-holosu-krainy-v-dii",
+   "tg:tax_gov_ua/7297",
+   "tg:tax_gov_ua/7292"
   ]
  },
  "drafts": {},
  "last_slot": {
-  "@viddalena_robota_ukraine": "2026-12-26 13:00",
-  "@biznes_i_FOP": "2026-12-26 14:00"
+  "@viddalena_robota_ukraine": "2026-12-26 18:00",
+  "@biznes_i_FOP": "2026-12-26 18:00"
  },
  "rr": {
-  "@viddalena_robota_ukraine": 1,
-  "@biznes_i_FOP": 0
+  "@viddalena_robota_ukraine": 0,
+  "@biznes_i_FOP": 2
  },
  "recent": {
   "@viddalena_robota_ukraine": [
@@ -374,6 +378,29 @@
     "welt",
     "year",
     "відд"
+   ],
+   [
+    "700u",
+    "апет",
+    "бару",
+    "викл",
+    "граф",
+    "диза",
+    "креа",
+    "отри",
+    "пере",
+    "прив",
+    "рекл",
+    "рола",
+    "ролл",
+    "ство",
+    "суча",
+    "суші",
+    "уваг",
+    "хоче",
+    "шука",
+    "який",
+    "яскр"
    ]
   ],
   "@biznes_i_FOP": [
@@ -582,6 +609,23 @@
     "точн",
     "уряд",
     "фахі"
+   ],
+   [
+    "адмі",
+    "голо",
+    "держ",
+    "зуст",
+    "меді",
+    "накл",
+    "оска",
+    "осно",
+    "пере",
+    "пита",
+    "пода",
+    "реєс",
+    "служ",
+    "стал",
+    "тема"
    ]
   ]
  }
