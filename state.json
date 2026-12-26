@@ -21,7 +21,8 @@
    "https://jobs.dou.ua/companies/stellarstech/vacancies/383727/?1798128812",
    "https://freelancehunt.com/project/kompleksne-doopratsyuvannya-dvoh-wordpress-saytiv-ob-ednannya-tem/1670864.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects",
    "https://jobs.dou.ua/companies/nda-miltech-company/vacancies/383738/?1798212631",
-   "https://jobs.dou.ua/companies/swarmer/vacancies/380820/?1798212478"
+   "https://jobs.dou.ua/companies/swarmer/vacancies/380820/?1798212478",
+   "https://freelancehunt.com/project/buyaccnow-com/1670926.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects"
   ],
   "@biznes_i_FOP": [
    "https://diia.gov.ua/news/7-posluh-derzhsluzhby-zainiatosti-v-dii-idut-na-pauzu",
@@ -47,17 +48,18 @@
    "tg:tax_gov_ua/7289",
    "tg:tax_gov_ua/7288",
    "tg:mineconomdevUA/9022",
-   "tg:mineconomdevUA/9020"
+   "tg:mineconomdevUA/9020",
+   "tg:tax_gov_ua/7298"
   ]
  },
  "drafts": {},
  "last_slot": {
-  "@viddalena_robota_ukraine": "2026-12-25 18:00",
-  "@biznes_i_FOP": "2026-12-25 18:00"
+  "@viddalena_robota_ukraine": "2026-12-26 09:00",
+  "@biznes_i_FOP": "2026-12-26 10:00"
  },
  "rr": {
-  "@viddalena_robota_ukraine": 1,
-  "@biznes_i_FOP": 0
+  "@viddalena_robota_ukraine": 0,
+  "@biznes_i_FOP": 2
  },
  "recent": {
   "@viddalena_robota_ukraine": [
@@ -284,6 +286,27 @@
     "київ",
     "льві",
     "поль"
+   ],
+   [
+    "25us",
+    "buya",
+    "goog",
+    "work",
+    "комп",
+    "конф",
+    "корп",
+    "наст",
+    "наша",
+    "плат",
+    "помо",
+    "почт",
+    "проф",
+    "спец",
+    "упра",
+    "услу",
+    "цель",
+    "цифр",
+    "элек"
    ]
   ],
   "@biznes_i_FOP": [
@@ -456,6 +479,20 @@
     "уряд",
     "ухва",
     "фіна"
+   ],
+   [
+    "були",
+    "дайд",
+    "держ",
+    "зако",
+    "нада",
+    "пода",
+    "публ",
+    "розм",
+    "служ",
+    "тижд",
+    "укра",
+    "ясне"
    ]
   ]
  }
