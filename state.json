@@ -68,7 +68,8 @@
    "https://jobs.dou.ua/companies/weltrade/vacancies/383740/?1798290783",
    "https://freelancehunt.com/project/shukayu-grafichnogo-dizaynera-dlya-stvorennya-rollapa/1670996.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects",
    "https://jobs.dou.ua/companies/thefourthlaw-ai/vacancies/377672/?1798311871",
-   "https://jobs.dou.ua/companies/headway-inc/vacancies/380990/?1798309770"
+   "https://jobs.dou.ua/companies/headway-inc/vacancies/380990/?1798309770",
+   "https://freelancehunt.com/project/ischu-programista-opyitom-sozdaniya-platform/1671066.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects"
   ],
   "@biznes_i_FOP": [
    "https://diia.gov.ua/news/7-posluh-derzhsluzhby-zainiatosti-v-dii-idut-na-pauzu",
@@ -101,17 +102,18 @@
    "tg:tax_gov_ua/7297",
    "tg:tax_gov_ua/7292",
    "tg:mineconomdevUA/9023",
-   "tg:mineconomdevUA/9009"
+   "tg:mineconomdevUA/9009",
+   "tg:tax_gov_ua/7291"
   ]
  },
  "drafts": {},
  "last_slot": {
-  "@viddalena_robota_ukraine": "2026-12-27 09:00",
-  "@biznes_i_FOP": "2026-12-27 10:00"
+  "@viddalena_robota_ukraine": "2026-12-27 18:00",
+  "@biznes_i_FOP": "2026-12-27 18:00"
  },
  "rr": {
-  "@viddalena_robota_ukraine": 1,
-  "@biznes_i_FOP": 0
+  "@viddalena_robota_ukraine": 0,
+  "@biznes_i_FOP": 2
  },
  "recent": {
   "@viddalena_robota_ukraine": [
@@ -434,6 +436,32 @@
     "київ",
     "корд",
     "льві"
+   ],
+   [
+    "2500",
+    "боле",
+    "буду",
+    "важн",
+    "дета",
+    "долж",
+    "дроп",
+    "зака",
+    "имет",
+    "испо",
+    "нужн",
+    "опис",
+    "опыт",
+    "офор",
+    "плат",
+    "пони",
+    "пост",
+    "прог",
+    "прод",
+    "рабо",
+    "реги",
+    "созд",
+    "таки",
+    "файл"
    ]
   ],
   "@biznes_i_FOP": [
@@ -677,6 +705,28 @@
     "умов",
     "япон",
     "інве"
+   ],
+   [
+    "будь",
+    "внес",
+    "груд",
+    "гірн",
+    "день",
+    "держ",
+    "курс",
+    "лист",
+    "нага",
+    "найм",
+    "нара",
+    "оста",
+    "пода",
+    "прац",
+    "підп",
+    "року",
+    "служ",
+    "спла",
+    "укра",
+    "єдин"
    ]
   ]
  }
