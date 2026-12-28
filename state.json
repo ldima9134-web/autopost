@@ -78,7 +78,8 @@
    "https://jobs.dou.ua/companies/tscafu/vacancies/343089/?1798399869",
    "https://jobs.dou.ua/companies/tscafu/vacancies/356924/?1798399850",
    "https://jobs.dou.ua/companies/everstar/vacancies/381026/?1798396273",
-   "https://jobs.dou.ua/companies/netsolid-invest/vacancies/383744/?1798388188"
+   "https://jobs.dou.ua/companies/netsolid-invest/vacancies/383744/?1798388188",
+   "https://freelancehunt.com/project/poshuk-ta-zaluchennya-klientiv-dlya-targetologa/1671218.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects"
   ],
   "@biznes_i_FOP": [
    "https://diia.gov.ua/news/7-posluh-derzhsluzhby-zainiatosti-v-dii-idut-na-pauzu",
@@ -112,17 +113,19 @@
    "tg:tax_gov_ua/7292",
    "tg:mineconomdevUA/9023",
    "tg:mineconomdevUA/9009",
-   "tg:tax_gov_ua/7291"
+   "tg:tax_gov_ua/7291",
+   "tg:mineconomdevUA/9026",
+   "tg:mineconomdevUA/9025"
   ]
  },
  "drafts": {},
  "last_slot": {
-  "@viddalena_robota_ukraine": "2026-12-28 09:00",
-  "@biznes_i_FOP": "2026-12-27 18:00"
+  "@viddalena_robota_ukraine": "2026-12-28 18:00",
+  "@biznes_i_FOP": "2026-12-28 18:00"
  },
  "rr": {
-  "@viddalena_robota_ukraine": 1,
-  "@biznes_i_FOP": 2
+  "@viddalena_robota_ukraine": 0,
+  "@biznes_i_FOP": 0
  },
  "recent": {
   "@viddalena_robota_ukraine": [
@@ -495,6 +498,26 @@
     "фонд",
     "фіна",
     "інве"
+   ],
+   [
+    "1000",
+    "face",
+    "inst",
+    "зада",
+    "клие",
+    "комм",
+    "кото",
+    "осно",
+    "отве",
+    "перв",
+    "поис",
+    "помо",
+    "поте",
+    "прив",
+    "рекл",
+    "тарг",
+    "услу",
+    "чело"
    ]
   ],
   "@biznes_i_FOP": [
@@ -760,6 +783,23 @@
     "спла",
     "укра",
     "єдин"
+   ],
+   [
+    "вете",
+    "війс",
+    "кред",
+    "мину",
+    "нови",
+    "отри",
+    "прац",
+    "прог",
+    "стат",
+    "суму",
+    "тижн",
+    "укра",
+    "щоти",
+    "єосе",
+    "іпот"
    ]
   ]
  }
