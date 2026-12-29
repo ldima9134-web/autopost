@@ -80,7 +80,8 @@
    "https://jobs.dou.ua/companies/everstar/vacancies/381026/?1798396273",
    "https://jobs.dou.ua/companies/netsolid-invest/vacancies/383744/?1798388188",
    "https://freelancehunt.com/project/poshuk-ta-zaluchennya-klientiv-dlya-targetologa/1671218.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects",
-   "https://jobs.dou.ua/companies/opinov8/vacancies/293199/?1798533729"
+   "https://jobs.dou.ua/companies/opinov8/vacancies/293199/?1798533729",
+   "https://freelancehunt.com/project/shukaemo-serm-spetsialista-publikatsiya-statey-na-zovnishnih/1671344.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects"
   ],
   "@biznes_i_FOP": [
    "https://diia.gov.ua/news/7-posluh-derzhsluzhby-zainiatosti-v-dii-idut-na-pauzu",
@@ -118,17 +119,18 @@
    "tg:mineconomdevUA/9026",
    "tg:mineconomdevUA/9025",
    "https://diia.gov.ua/news/diia-medoc-edo-zasvidchuite-dokumenty-diiapidpysom",
-   "https://diia.gov.ua/news/zustrichaite-novyi-rik-bez-borhiv-perevirte-svoi-podatky-v-dii"
+   "https://diia.gov.ua/news/zustrichaite-novyi-rik-bez-borhiv-perevirte-svoi-podatky-v-dii",
+   "tg:tax_gov_ua/7305"
   ]
  },
  "drafts": {},
  "last_slot": {
-  "@viddalena_robota_ukraine": "2026-12-29 09:00",
-  "@biznes_i_FOP": "2026-12-29 10:00"
+  "@viddalena_robota_ukraine": "2026-12-29 18:00",
+  "@biznes_i_FOP": "2026-12-29 18:00"
  },
  "rr": {
-  "@viddalena_robota_ukraine": 1,
-  "@biznes_i_FOP": 1
+  "@viddalena_robota_ukraine": 0,
+  "@biznes_i_FOP": 2
  },
  "recent": {
   "@viddalena_robota_ukraine": [
@@ -547,6 +549,30 @@
     "with",
     "відд",
     "корд"
+   ],
+   [
+    "serm",
+    "внеш",
+    "выда",
+    "испо",
+    "ищем",
+    "каза",
+    "комп",
+    "кырг",
+    "напр",
+    "площ",
+    "поис",
+    "публ",
+    "разм",
+    "репу",
+    "спец",
+    "стат",
+    "стра",
+    "тадж",
+    "узбе",
+    "фина",
+    "форм",
+    "юрид"
    ]
   ],
   "@biznes_i_FOP": [
@@ -837,6 +863,25 @@
     "пере",
     "пода",
     "свої"
+   ],
+   [
+    "дист",
+    "заре",
+    "кабі",
+    "кори",
+    "можу",
+    "нере",
+    "опер",
+    "особ",
+    "плат",
+    "порт",
+    "прац",
+    "реєс",
+    "ріше",
+    "спец",
+    "укра",
+    "цифр",
+    "чере"
    ]
   ]
  }
