@@ -79,7 +79,8 @@
    "https://jobs.dou.ua/companies/tscafu/vacancies/356924/?1798399850",
    "https://jobs.dou.ua/companies/everstar/vacancies/381026/?1798396273",
    "https://jobs.dou.ua/companies/netsolid-invest/vacancies/383744/?1798388188",
-   "https://freelancehunt.com/project/poshuk-ta-zaluchennya-klientiv-dlya-targetologa/1671218.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects"
+   "https://freelancehunt.com/project/poshuk-ta-zaluchennya-klientiv-dlya-targetologa/1671218.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects",
+   "https://jobs.dou.ua/companies/opinov8/vacancies/293199/?1798533729"
   ],
   "@biznes_i_FOP": [
    "https://diia.gov.ua/news/7-posluh-derzhsluzhby-zainiatosti-v-dii-idut-na-pauzu",
@@ -115,17 +116,19 @@
    "tg:mineconomdevUA/9009",
    "tg:tax_gov_ua/7291",
    "tg:mineconomdevUA/9026",
-   "tg:mineconomdevUA/9025"
+   "tg:mineconomdevUA/9025",
+   "https://diia.gov.ua/news/diia-medoc-edo-zasvidchuite-dokumenty-diiapidpysom",
+   "https://diia.gov.ua/news/zustrichaite-novyi-rik-bez-borhiv-perevirte-svoi-podatky-v-dii"
   ]
  },
  "drafts": {},
  "last_slot": {
-  "@viddalena_robota_ukraine": "2026-12-28 18:00",
-  "@biznes_i_FOP": "2026-12-28 18:00"
+  "@viddalena_robota_ukraine": "2026-12-29 09:00",
+  "@biznes_i_FOP": "2026-12-29 10:00"
  },
  "rr": {
-  "@viddalena_robota_ukraine": 0,
-  "@biznes_i_FOP": 0
+  "@viddalena_robota_ukraine": 1,
+  "@biznes_i_FOP": 1
  },
  "recent": {
   "@viddalena_robota_ukraine": [
@@ -518,6 +521,32 @@
     "тарг",
     "услу",
     "чело"
+   ],
+   [
+    "appl",
+    "azur",
+    "best",
+    "cybe",
+    "deli",
+    "deve",
+    "devo",
+    "devs",
+    "engi",
+    "micr",
+    "opin",
+    "over",
+    "part",
+    "prac",
+    "proj",
+    "secu",
+    "seek",
+    "seni",
+    "soft",
+    "stre",
+    "team",
+    "with",
+    "відд",
+    "корд"
    ]
   ],
   "@biznes_i_FOP": [
@@ -800,6 +829,14 @@
     "щоти",
     "єосе",
     "іпот"
+   ],
+   [
+    "борг",
+    "зуст",
+    "нови",
+    "пере",
+    "пода",
+    "свої"
    ]
   ]
  }
