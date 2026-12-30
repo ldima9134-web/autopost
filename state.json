@@ -82,7 +82,8 @@
    "https://freelancehunt.com/project/poshuk-ta-zaluchennya-klientiv-dlya-targetologa/1671218.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects",
    "https://jobs.dou.ua/companies/opinov8/vacancies/293199/?1798533729",
    "https://freelancehunt.com/project/shukaemo-serm-spetsialista-publikatsiya-statey-na-zovnishnih/1671344.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects",
-   "https://jobs.dou.ua/companies/riseapps/vacancies/383932/?1798626739"
+   "https://jobs.dou.ua/companies/riseapps/vacancies/383932/?1798626739",
+   "https://freelancehunt.com/project/znyati-obmezhennya-vvodi-nomera-telefona/1671501.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects"
   ],
   "@biznes_i_FOP": [
    "https://diia.gov.ua/news/7-posluh-derzhsluzhby-zainiatosti-v-dii-idut-na-pauzu",
@@ -123,17 +124,20 @@
    "https://diia.gov.ua/news/zustrichaite-novyi-rik-bez-borhiv-perevirte-svoi-podatky-v-dii",
    "tg:tax_gov_ua/7305",
    "tg:mineconomdevUA/9037",
-   "tg:mineconomdevUA/9034"
+   "tg:mineconomdevUA/9034",
+   "https://diia.gov.ua/news/pidtverdzhuite-osobu-v-dii-ta-prodavaite-rechi-z-olx-dostavka",
+   "https://diia.gov.ua/news/shche-bilshe-bankiv-na-vybir-diiakartka-teper-u-hlobus-banku",
+   "tg:tax_gov_ua/7320"
   ]
  },
  "drafts": {},
  "last_slot": {
-  "@viddalena_robota_ukraine": "2026-12-30 09:00",
-  "@biznes_i_FOP": "2026-12-30 10:00"
+  "@viddalena_robota_ukraine": "2026-12-30 18:00",
+  "@biznes_i_FOP": "2026-12-30 18:00"
  },
  "rr": {
-  "@viddalena_robota_ukraine": 1,
-  "@biznes_i_FOP": 0
+  "@viddalena_robota_ukraine": 0,
+  "@biznes_i_FOP": 2
  },
  "recent": {
   "@viddalena_robota_ukraine": [
@@ -599,6 +603,22 @@
     "star",
     "with",
     "відд"
+   ],
+   [
+    "word",
+    "ввод",
+    "коде",
+    "найт",
+    "номе",
+    "нужн",
+    "огра",
+    "ошиб",
+    "посл",
+    "сайт",
+    "сейч",
+    "снят",
+    "теле",
+    "цифр"
    ]
   ],
   "@biznes_i_FOP": [
@@ -928,6 +948,25 @@
     "учас",
     "фахі",
     "харт"
+   ],
+   [
+    "влас",
+    "всьо",
+    "грош",
+    "декл",
+    "завт",
+    "зали",
+    "знай",
+    "нарі",
+    "одні",
+    "олів",
+    "паку",
+    "пере",
+    "пове",
+    "пода",
+    "приє",
+    "спра",
+    "сьог"
    ]
   ]
  }
