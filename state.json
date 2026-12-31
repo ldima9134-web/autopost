@@ -85,7 +85,8 @@
    "https://jobs.dou.ua/companies/riseapps/vacancies/383932/?1798626739",
    "https://freelancehunt.com/project/znyati-obmezhennya-vvodi-nomera-telefona/1671501.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects",
    "https://jobs.dou.ua/companies/uptowin/vacancies/380885/?1798716665",
-   "https://jobs.dou.ua/companies/devit/vacancies/381204/?1798716331"
+   "https://jobs.dou.ua/companies/devit/vacancies/381204/?1798716331",
+   "https://freelancehunt.com/project/wordpress-lending/1671595.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects"
   ],
   "@biznes_i_FOP": [
    "https://diia.gov.ua/news/7-posluh-derzhsluzhby-zainiatosti-v-dii-idut-na-pauzu",
@@ -131,17 +132,19 @@
    "https://diia.gov.ua/news/shche-bilshe-bankiv-na-vybir-diiakartka-teper-u-hlobus-banku",
    "tg:tax_gov_ua/7320",
    "tg:mineconomdevUA/9043",
-   "tg:mineconomdevUA/9042"
+   "tg:mineconomdevUA/9042",
+   "https://diia.gov.ua/news/668-mln-posluh-za-rik-iakymy-servisamy-dii-korystuvalysia-ukraintsi",
+   "tg:tax_gov_ua/7326"
   ]
  },
  "drafts": {},
  "last_slot": {
-  "@viddalena_robota_ukraine": "2026-12-31 13:00",
-  "@biznes_i_FOP": "2026-12-31 10:00"
+  "@viddalena_robota_ukraine": "2026-12-31 18:00",
+  "@biznes_i_FOP": "2026-12-31 18:00"
  },
  "rr": {
-  "@viddalena_robota_ukraine": 1,
-  "@biznes_i_FOP": 0
+  "@viddalena_robota_ukraine": 0,
+  "@biznes_i_FOP": 2
  },
  "recent": {
   "@viddalena_robota_ukraine": [
@@ -647,6 +650,27 @@
     "таки",
     "укра",
     "інші"
+   ],
+   [
+    "7000",
+    "jpeg",
+    "word",
+    "адап",
+    "диза",
+    "есть",
+    "инфо",
+    "кофе",
+    "ленд",
+    "лого",
+    "мате",
+    "мини",
+    "нужн",
+    "одну",
+    "сайт",
+    "созд",
+    "стра",
+    "такж",
+    "фото"
    ]
   ],
   "@biznes_i_FOP": [
@@ -1016,6 +1040,28 @@
     "уряд",
     "част",
     "єдин"
+   ],
+   [
+    "бояч",
+    "буду",
+    "доро",
+    "заси",
+    "звич",
+    "людс",
+    "нови",
+    "обій",
+    "план",
+    "поба",
+    "прок",
+    "роко",
+    "світ",
+    "скуч",
+    "соня",
+    "спок",
+    "укра",
+    "усім",
+    "хоче",
+    "щаст"
    ]
   ]
  }
