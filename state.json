@@ -86,7 +86,11 @@
    "https://freelancehunt.com/project/znyati-obmezhennya-vvodi-nomera-telefona/1671501.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects",
    "https://jobs.dou.ua/companies/uptowin/vacancies/380885/?1798716665",
    "https://jobs.dou.ua/companies/devit/vacancies/381204/?1798716331",
-   "https://freelancehunt.com/project/wordpress-lending/1671595.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects"
+   "https://freelancehunt.com/project/wordpress-lending/1671595.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects",
+   "https://jobs.dou.ua/companies/svarock/vacancies/359332/?1798736312",
+   "https://jobs.dou.ua/companies/svarock/vacancies/374489/?1798736296",
+   "https://jobs.dou.ua/companies/svarock/vacancies/381383/?1798736283",
+   "https://jobs.dou.ua/companies/diceus/vacancies/384000/?1798732503"
   ],
   "@biznes_i_FOP": [
    "https://diia.gov.ua/news/7-posluh-derzhsluzhby-zainiatosti-v-dii-idut-na-pauzu",
@@ -139,11 +143,11 @@
  },
  "drafts": {},
  "last_slot": {
-  "@viddalena_robota_ukraine": "2026-12-31 18:00",
+  "@viddalena_robota_ukraine": "2027-01-01 09:00",
   "@biznes_i_FOP": "2026-12-31 18:00"
  },
  "rr": {
-  "@viddalena_robota_ukraine": 0,
+  "@viddalena_robota_ukraine": 1,
   "@biznes_i_FOP": 2
  },
  "recent": {
@@ -671,6 +675,28 @@
     "стра",
     "такж",
     "фото"
+   ],
+   [
+    "abou",
+    "brok",
+    "busi",
+    "capt",
+    "comp",
+    "deve",
+    "dice",
+    "help",
+    "indu",
+    "insu",
+    "mana",
+    "mgas",
+    "oper",
+    "othe",
+    "owne",
+    "prod",
+    "seni",
+    "soft",
+    "solu",
+    "відд"
    ]
   ],
   "@biznes_i_FOP": [
