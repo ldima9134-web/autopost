@@ -90,7 +90,8 @@
    "https://jobs.dou.ua/companies/svarock/vacancies/359332/?1798736312",
    "https://jobs.dou.ua/companies/svarock/vacancies/374489/?1798736296",
    "https://jobs.dou.ua/companies/svarock/vacancies/381383/?1798736283",
-   "https://jobs.dou.ua/companies/diceus/vacancies/384000/?1798732503"
+   "https://jobs.dou.ua/companies/diceus/vacancies/384000/?1798732503",
+   "https://freelancehunt.com/project/dizayn-tigr/1671630.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects"
   ],
   "@biznes_i_FOP": [
    "https://diia.gov.ua/news/7-posluh-derzhsluzhby-zainiatosti-v-dii-idut-na-pauzu",
@@ -138,17 +139,18 @@
    "tg:mineconomdevUA/9043",
    "tg:mineconomdevUA/9042",
    "https://diia.gov.ua/news/668-mln-posluh-za-rik-iakymy-servisamy-dii-korystuvalysia-ukraintsi",
-   "tg:tax_gov_ua/7326"
+   "tg:tax_gov_ua/7326",
+   "tg:mineconomdevUA/9047"
   ]
  },
  "drafts": {},
  "last_slot": {
-  "@viddalena_robota_ukraine": "2027-01-01 09:00",
-  "@biznes_i_FOP": "2026-12-31 18:00"
+  "@viddalena_robota_ukraine": "2027-01-01 18:00",
+  "@biznes_i_FOP": "2027-01-01 18:00"
  },
  "rr": {
-  "@viddalena_robota_ukraine": 1,
-  "@biznes_i_FOP": 2
+  "@viddalena_robota_ukraine": 0,
+  "@biznes_i_FOP": 0
  },
  "recent": {
   "@viddalena_robota_ukraine": [
@@ -697,6 +699,22 @@
     "soft",
     "solu",
     "відд"
+   ],
+   [
+    "визу",
+    "диза",
+    "долж",
+    "исто",
+    "обсу",
+    "одеж",
+    "оста",
+    "печа",
+    "подр",
+    "разр",
+    "себе",
+    "симв",
+    "соче",
+    "тигр"
    ]
   ],
   "@biznes_i_FOP": [
@@ -1088,6 +1106,26 @@
     "усім",
     "хоче",
     "щаст"
+   ],
+   [
+    "бори",
+    "вклю",
+    "гром",
+    "київ",
+    "парк",
+    "пере",
+    "план",
+    "прис",
+    "підп",
+    "райо",
+    "реєс",
+    "розм",
+    "рокі",
+    "ство",
+    "сіті",
+    "уряд",
+    "феру",
+    "інду"
    ]
   ]
  }
