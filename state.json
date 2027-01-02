@@ -91,7 +91,14 @@
    "https://jobs.dou.ua/companies/svarock/vacancies/374489/?1798736296",
    "https://jobs.dou.ua/companies/svarock/vacancies/381383/?1798736283",
    "https://jobs.dou.ua/companies/diceus/vacancies/384000/?1798732503",
-   "https://freelancehunt.com/project/dizayn-tigr/1671630.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects"
+   "https://freelancehunt.com/project/dizayn-tigr/1671630.html?utm_source=rss&utm_medium=feed&utm_campaign=new_projects",
+   "https://jobs.dou.ua/companies/427-i-okremii-polk-bezpilotnih-sistem-rarog/vacancies/315686/?1798881124",
+   "https://jobs.dou.ua/companies/427-i-okremii-polk-bezpilotnih-sistem-rarog/vacancies/312103/?1798881118",
+   "https://jobs.dou.ua/companies/427-i-okremii-polk-bezpilotnih-sistem-rarog/vacancies/338042/?1798881112",
+   "https://jobs.dou.ua/companies/427-i-okremii-polk-bezpilotnih-sistem-rarog/vacancies/312145/?1798881104",
+   "https://jobs.dou.ua/companies/427-i-okremii-polk-bezpilotnih-sistem-rarog/vacancies/312147/?1798881098",
+   "https://jobs.dou.ua/companies/427-i-okremii-polk-bezpilotnih-sistem-rarog/vacancies/312223/?1798881088",
+   "https://jobs.dou.ua/companies/uniotech/vacancies/371866/?1798880429"
   ],
   "@biznes_i_FOP": [
    "https://diia.gov.ua/news/7-posluh-derzhsluzhby-zainiatosti-v-dii-idut-na-pauzu",
@@ -140,17 +147,20 @@
    "tg:mineconomdevUA/9042",
    "https://diia.gov.ua/news/668-mln-posluh-za-rik-iakymy-servisamy-dii-korystuvalysia-ukraintsi",
    "tg:tax_gov_ua/7326",
-   "tg:mineconomdevUA/9047"
+   "tg:mineconomdevUA/9047",
+   "https://diia.gov.ua/news/ukraintsi-obraly-peremozhtsia-holosu-krainy-v-dii",
+   "tg:tax_gov_ua/7330",
+   "tg:tax_gov_ua/7329"
   ]
  },
  "drafts": {},
  "last_slot": {
-  "@viddalena_robota_ukraine": "2027-01-01 18:00",
-  "@biznes_i_FOP": "2027-01-01 18:00"
+  "@viddalena_robota_ukraine": "2027-01-02 09:00",
+  "@biznes_i_FOP": "2027-01-02 10:00"
  },
  "rr": {
-  "@viddalena_robota_ukraine": 0,
-  "@biznes_i_FOP": 0
+  "@viddalena_robota_ukraine": 1,
+  "@biznes_i_FOP": 2
  },
  "recent": {
   "@viddalena_robota_ukraine": [
@@ -715,6 +725,28 @@
     "симв",
     "соче",
     "тигр"
+   ],
+   [
+    "acro",
+    "clie",
+    "comp",
+    "cont",
+    "deli",
+    "deve",
+    "embe",
+    "engi",
+    "euro",
+    "focu",
+    "hard",
+    "look",
+    "prim",
+    "sens",
+    "syst",
+    "unio",
+    "whos",
+    "вака",
+    "відд",
+    "хмел"
    ]
   ],
   "@biznes_i_FOP": [
@@ -1126,6 +1158,23 @@
     "уряд",
     "феру",
     "інду"
+   ],
+   [
+    "бюдж",
+    "біль",
+    "грив",
+    "дани",
+    "держ",
+    "зага",
+    "збор",
+    "конт",
+    "млрд",
+    "наді",
+    "опер",
+    "пода",
+    "році",
+    "трлн",
+    "фонд"
    ]
   ]
  }
